@@ -574,3 +574,34 @@ test('SaveState persists non-negative death counts across localStorage reloads',
     }
   }
 });
+
+test('electron windowConfig resolves packaged/dev targets and blocks untrusted navigation URLs', async () => {
+  const {
+    ASHENVEIL_APP_TITLE,
+    DEFAULT_WINDOW_CONFIG,
+    resolveStartTarget,
+    isAllowedNavigationUrl,
+  } = await import('../../electron/windowConfig');
+
+  assert.equal(ASHENVEIL_APP_TITLE, 'Ashenveil');
+  assert.ok(DEFAULT_WINDOW_CONFIG.width >= 1280 && DEFAULT_WINDOW_CONFIG.height >= 720);
+
+  const prodTarget = resolveStartTarget(undefined, '/app/dist/index.html');
+  assert.deepEqual(prodTarget, { mode: 'file', value: '/app/dist/index.html' });
+
+  const devTarget = resolveStartTarget('http://localhost:3000', '/app/dist/index.html');
+  assert.deepEqual(devTarget, { mode: 'url', value: 'http://localhost:3000/' });
+
+  // Rejects non-local URLs for start target
+  const unsafeTarget = resolveStartTarget('https://evil.example.com', '/app/dist/index.html');
+  assert.deepEqual(unsafeTarget, { mode: 'file', value: '/app/dist/index.html' });
+
+  // Navigation guard allows local file:// and matching dev origin, blocks external sites
+  assert.equal(isAllowedNavigationUrl('file:///app/dist/index.html'), true);
+  assert.equal(
+    isAllowedNavigationUrl('http://localhost:3000/?autostart=1', 'http://localhost:3000'),
+    true
+  );
+  assert.equal(isAllowedNavigationUrl('https://evil.example.com', 'http://localhost:3000'), false);
+  assert.equal(isAllowedNavigationUrl('javascript:alert(1)'), false);
+});

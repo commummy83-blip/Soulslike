@@ -74,6 +74,15 @@ export function EndModal({
             >
               Save & Exit to Title
             </button>
+            {typeof window !== 'undefined' && window.ashenveilDesktop?.isDesktop && (
+              <button
+                type="button"
+                onClick={() => void window.ashenveilDesktop?.quitGame()}
+                className="w-full py-2.5 px-4 text-xs tracking-[0.15em] uppercase bg-[#19100f] hover:bg-[#271514] text-[#c7867e] border border-[#4e2a26] cursor-pointer"
+              >
+                Exit to Desktop
+              </button>
+            )}
           </div>
         </div>
       </div>

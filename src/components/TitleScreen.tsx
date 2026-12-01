@@ -118,6 +118,25 @@ export function TitleScreen({
           >
             Settings & Controls
           </button>
+
+          {typeof window !== 'undefined' && window.ashenveilDesktop?.isDesktop && (
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => void window.ashenveilDesktop?.toggleFullscreen()}
+                className="flex-1 py-2 px-2.5 whitespace-nowrap text-center font-display text-[10.5px] tracking-[0.12em] uppercase bg-[#100e0c]/85 hover:bg-[#1b1714] text-[#9e917d] border border-[#3e3427] transition-colors cursor-pointer"
+              >
+                Fullscreen · F11
+              </button>
+              <button
+                type="button"
+                onClick={() => void window.ashenveilDesktop?.quitGame()}
+                className="flex-1 py-2 px-2.5 whitespace-nowrap text-center font-display text-[10.5px] tracking-[0.12em] uppercase bg-[#100e0c]/85 hover:bg-[#231413] text-[#b5847d] border border-[#4a2b28] transition-colors cursor-pointer"
+              >
+                Exit Game
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

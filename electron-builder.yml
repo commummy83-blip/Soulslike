@@ -1,0 +1,30 @@
+appId: com.ashenveil.rpg
+productName: Ashenveil
+copyright: Copyright © 2026 Ashenveil
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - build/icon.png
+  - package.json
+  - "!node_modules/**/*"
+asar: true
+linux:
+  target:
+    - dir
+    - AppImage
+  category: Game
+  icon: build/icon.png
+win:
+  target:
+    - nsis
+    - portable
+  icon: build/icon.png
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.role-playing-games
+  icon: build/icon.png

@@ -1,14 +1,22 @@
 {
-  "name": "react-example",
+  "name": "ashenveil",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "A 3D third-person dark fantasy Soulslike action RPG.",
+  "author": "Ashenveil",
+  "main": "dist-electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "clean": "rm -rf dist dist-electron release server.js",
+    "lint": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "electron:compile": "node scripts/build-electron.mjs",
+    "electron:dev": "node scripts/electron-dev.mjs",
+    "electron:preview": "npm run build && npm run electron:compile && electron .",
+    "electron:pack": "npm run build && npm run electron:compile && electron-builder --dir",
+    "electron:dist": "npm run build && npm run electron:compile && electron-builder"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -25,14 +33,16 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "typescript": "^7.0.2"
   }
 }
